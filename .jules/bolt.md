@@ -1,0 +1,3 @@
+## 2025-05-15 - Tailwind Play CDN Bottleneck
+**Learning:** The application relies on Tailwind Play CDN (`cdn.tailwindcss.com`) for styling. This script scans the DOM and compiles CSS at runtime, which is a significant render-blocking operation. While this is the primary performance bottleneck, replacing it with a static CSS build requires adding a build system (Node.js/PostCSS), which constitutes a forbidden architectural change under current constraints.
+**Action:** Focus on mitigations like Resource Hints (`preconnect`) to speed up the CDN connection. If the user allows architectural changes in the future, prioritize replacing the Play CDN with a static CSS build process.

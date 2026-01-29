@@ -1,0 +1,3 @@
+## 2025-05-27 - Tailwind Play CDN Architecture Bottleneck
+**Learning:** The project relies on the Tailwind Play CDN (`https://cdn.tailwindcss.com`), which compiles CSS in the browser at runtime. This is a significant "Time to Interactive" bottleneck because it blocks rendering until the script downloads and parses the entire DOM to generate styles.
+**Action:** Future optimizations should prioritize migrating to a build step (using Tailwind CLI) to generate a static CSS file, which would eliminate this runtime overhead. However, this requires architectural approval as it introduces a build dependency.
